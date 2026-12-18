@@ -10,11 +10,11 @@ const app = express();
 app.use(clerkmiddleware()) // add auth object under req => req.auth
 
 app.get("/api/health", (req, res) => {
-    res.status(200).json({message: "Server is healthy"});
+  res.status(200).json({ message: "Server is healthy" });
 })
 
 // Make our production is ready or not
-if(ENV.NODE_ENV === "production") {
+if (ENV.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../admin/dist")));
 
   app.get("{*any}", (req, res) => {
@@ -22,8 +22,13 @@ if(ENV.NODE_ENV === "production") {
   });
 }
 
-app.listen(ENV.PORT, () => {
-  console.log(`Server is up and running`);
-  connectDB();
-});
+const startServer = async () => {
+  await connectDB();
+  app.listen(ENV.PORT, () => {
+    console.log(`Server is up and running`);
+  });
+}
+
+startServer();
+
 
