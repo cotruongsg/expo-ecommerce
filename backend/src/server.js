@@ -1,11 +1,13 @@
 import express from "express";
 import path from "path";
 import { ENV } from "./config/env.js";
-
+import { connectDB } from "./config/db.js";
+import { clerkmiddleware } from "@clerk/express";
 
 const __dirname = path.resolve();
 
 const app = express();
+app.use(clerkmiddleware()) // add auth object under req => req.auth
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({message: "Server is healthy"});
@@ -21,6 +23,7 @@ if(ENV.NODE_ENV === "production") {
 }
 
 app.listen(ENV.PORT, () => {
-  console.log(`Server is running on port ${ENV.PORT}`);
+  console.log(`Server is up and running`);
+  connectDB();
 });
 
