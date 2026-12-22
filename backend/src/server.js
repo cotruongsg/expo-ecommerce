@@ -7,7 +7,9 @@ import { clerkmiddleware } from "@clerk/express";
 const __dirname = path.resolve();
 
 const app = express();
+app.use(express.json())
 app.use(clerkmiddleware()) // add auth object under req => req.auth
+app.use("/api/inngest", serve({ client: inngest, functions }));
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({message: "Server is healthy"});
