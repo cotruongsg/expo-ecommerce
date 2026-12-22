@@ -7,7 +7,7 @@ export const inngest = new Inngest({ id: "ecommerce-app" });
 const syncUser = inngest.createFunction(
   {
     id: "sync-user",
-    triggers: [{ event: "clerk/user.created" }],
+    triggers: [{ event: "clerk/user.created" }],//new version
   },
   async ({ event }) => {
     await connectDB();
