@@ -2,13 +2,13 @@ import express from "express";
 import path from "path";
 import { ENV } from "./config/env.js";
 import { connectDB } from "./config/db.js";
-import { clerkmiddleware } from "@clerk/express";
+import { clerkMiddleware } from "@clerk/express";
 
 const __dirname = path.resolve();
 
 const app = express();
 app.use(express.json())
-app.use(clerkmiddleware()) // add auth object under req => req.auth
+app.use(clerkMiddleware()); // adds auth object under the req => req.auth
 app.use("/api/inngest", serve({ client: inngest, functions }));
 
 app.get("/api/health", (req, res) => {
